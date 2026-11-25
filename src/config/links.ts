@@ -1,5 +1,5 @@
 export const siteLinks = {
-  shop: "https://example.com",
-  instagram: "https://www.instagram.com/example/",
-  email: "hello@example.com",
+  shop: "https://www.etsy.com/shop/Woodlandkreatures?ref=profile_header",
+  instagram: "https://www.instagram.com/mustangsammie",
+  email: "sjdarling70@gmail.com",
 };
