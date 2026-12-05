@@ -71,8 +71,8 @@ export default function Preview() {
         <Subtitle>Handcrafted art dolls &amp; woodland spirits</Subtitle>
         <Introduction>
           Inspired by forgotten forests and the quiet magic of nature, I create
-          one-of-a-kind creatures, each with a little soul and a story of its own.
-          Perhaps one of them is waiting for you.
+          one-of-a-kind creatures<span>, each with a little soul and a story of its own.
+          Perhaps one of them is waiting for you</span>.
         </Introduction>
         <HeroButton href="#creatures">Meet the creatures</HeroButton>
       </Content>

@@ -11,7 +11,6 @@ import {
   SectionDivider,
   ShopButton,
   Introduction,
-  Invitation,
   Gallery,
   Viewport,
   Track,
@@ -20,12 +19,20 @@ import {
   ImageButton,
   Name,
   Arrow,
-  Controls,
+  GalleryActions,
+  SlideCount,
+  CollectionToggle,
+  CollectionGrid,
+  CollectionImage,
+  Showcase,
+  ShowcaseImage,
+  CarouselControls,
 } from "./Creatures.styles";
 
-const CLONES = 3;
-const SLIDE_INTERVAL = 4000;
-const MANUAL_PAUSE = 5000;
+const CLONES = 1;
+const featured = ["aristotle-and-skye", "cameo", "flannery"].map(
+  id => creatures.find(creature => creature.id === id)!,
+);
 const slides = [
   ...creatures.slice(-CLONES),
   ...creatures,
@@ -33,17 +40,19 @@ const slides = [
 ];
 
 export default function Creatures() {
+  const [showCollection, setShowCollection] = useState(false);
   const [selected, setSelected] = useState<Creature | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const [slide, setSlide] = useState({ index: CLONES, animated: false });
-  const [lastInteraction, setLastInteraction] = useState<number | null>(null);
-  const [inView, setInView] = useState(false);
-  const [pageVisible, setPageVisible] = useState(!document.hidden);
-  const galleryRef = useRef<HTMLDivElement>(null);
+  const collectionToggle = useRef<HTMLButtonElement>(null);
   const moving = useRef(false);
   const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
-  const mobile = useMediaQuery("(max-width: 600px)");
-  const visibleCount = mobile ? 1 : 3;
+  const mobile = useMediaQuery("(max-width: 759px)");
+  const firstCreature = (slide.index - CLONES + creatures.length) % creatures.length;
+  const openCreature = (creature: Creature, button: HTMLButtonElement) => {
+    opener.current = button;
+    setSelected(creature);
+  };
 
   const finishSlide = useCallback(() => {
     moving.current = false;
@@ -78,54 +87,11 @@ export default function Creatures() {
   );
 
   useEffect(() => {
-    const gallery = galleryRef.current;
-    if (!gallery) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { threshold: 0.15 },
-    );
-    observer.observe(gallery);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const update = () => setPageVisible(!document.hidden);
-    document.addEventListener("visibilitychange", update);
-    return () => document.removeEventListener("visibilitychange", update);
-  }, []);
-
-  const manualMove = (direction: number) => {
-    setLastInteraction(Date.now());
-    move(direction);
-  };
-
-  useEffect(() => {
-    if (selected || !inView || !pageVisible || reducedMotion) return;
-    let timer = 0;
-    let nextSlideAt = lastInteraction === null
-      ? Date.now() + SLIDE_INTERVAL
-      : Math.max(Date.now(), lastInteraction + MANUAL_PAUSE);
-
-    const tick = () => {
-      const gallery = galleryRef.current;
-      if (!gallery) return;
-      const inspecting = [...gallery.querySelectorAll<HTMLButtonElement>("button[data-creature-id]")]
-        .some(button => button.matches(":hover") || button.contains(document.activeElement));
-      if (!inspecting && Date.now() >= nextSlideAt) {
-        move(1);
-        nextSlideAt = Date.now() + SLIDE_INTERVAL;
-      }
-      timer = window.setTimeout(tick, Math.max(100, inspecting ? 250 : nextSlideAt - Date.now()));
-    };
-    timer = window.setTimeout(tick, Math.max(0, nextSlideAt - Date.now()));
-    return () => window.clearTimeout(timer);
-  }, [selected, inView, pageVisible, reducedMotion, move, lastInteraction]);
-
-  useEffect(() => {
     if (!slide.animated) return;
-    const fallback = window.setTimeout(finishSlide, 850);
+    if (!mobile || reducedMotion) { finishSlide(); return; }
+    const fallback = window.setTimeout(finishSlide, 500);
     return () => window.clearTimeout(fallback);
-  }, [slide, finishSlide]);
+  }, [slide, finishSlide, mobile, reducedMotion]);
 
   return (
     <CreaturesSection id="creatures">
@@ -133,119 +99,172 @@ export default function Creatures() {
         <SectionDivider><WoodlandDivider /></SectionDivider>
         <Title>The Creatures</Title>
         <Introduction>
-          A selection of my creations — each with a little soul and a story of
-          its own.
+          Meet a collection of {creatures.length} handcrafted woodland creatures,
+          each with a little soul and a story of its own.
         </Introduction>
-        <Gallery
-          ref={galleryRef}
-          data-playback={
-            selected
-              ? "viewing"
-              : reducedMotion
-                ? "reduced-motion"
-                : !pageVisible
-                  ? "background"
-                  : !inView
-                    ? "offscreen"
-                    : "playing"
-          }
-          role="region"
-          aria-label="Woodland creatures gallery"
-          aria-roledescription="carousel"
-          onKeyDown={(event) => {
-            if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-              event.preventDefault();
-              manualMove(event.key === "ArrowLeft" ? -1 : 1);
-            }
-          }}
-        >
-          <Arrow
-            type="button"
-            $side="left"
-            onClick={() => manualMove(-1)}
-            aria-label="Previous creatures"
-          >
-            <svg viewBox="0 0 24 44" aria-hidden="true">
-              <path d="M22 2 2 22l20 20" />
+        <GalleryActions>
+          <ShopButton as={ShopLink}>
+            Shop available pieces on Etsy
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 11l6-6M5 5h6v6" />
             </svg>
-          </Arrow>
-          <Viewport>
-            <Track
-              $index={slide.index}
-              $animated={slide.animated}
-              onTransitionEnd={(event) => {
-                if (
-                  event.target === event.currentTarget &&
-                  event.propertyName === "transform"
-                )
-                  finishSlide();
-              }}
-            >
-              {slides.map((creature, index) => (
-                <Card
-                  key={`${creature.id}-${index}`}
-                  aria-hidden={
-                    index < slide.index || index >= slide.index + visibleCount
-                  }
-                >
+          </ShopButton>
+        </GalleryActions>
+        {mobile ? (
+          <Gallery
+            role="region"
+            aria-label="Woodland creatures gallery"
+            aria-roledescription="carousel"
+            onKeyDown={(event) => {
+              if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+                event.preventDefault();
+                move(event.key === "ArrowLeft" ? -1 : 1);
+              }
+            }}
+          >
+            <Viewport>
+              <Track
+                $index={slide.index}
+                $animated={slide.animated}
+                onTransitionEnd={(event) => {
+                  if (
+                    event.target === event.currentTarget &&
+                    event.propertyName === "transform"
+                  )
+                    finishSlide();
+                }}
+              >
+                {slides.map((creature, index) => (
+                  <Card
+                    key={`${creature.id}-${index}`}
+                    aria-hidden={index !== slide.index}
+                  >
+                    <ImageButton
+                      type="button"
+                      aria-label={`View ${creature.name} photograph`}
+                      aria-haspopup="dialog"
+                      tabIndex={index === slide.index ? 0 : -1}
+                      onClick={(event) => openCreature(creature, event.currentTarget)}
+                    >
+                      <Image
+                        src={creature.image}
+                        alt={creature.alt}
+                        $position={creature.position}
+                        $mobilePosition={creature.portraitPosition}
+                        $fit={creature.fit ?? "cover"}
+                        loading="lazy"
+                        draggable={false}
+                      />
+                    </ImageButton>
+                    <Name>{creature.name}</Name>
+                  </Card>
+                ))}
+              </Track>
+            </Viewport>
+            <CarouselControls>
+              <Arrow
+                type="button"
+                onClick={() => move(-1)}
+                aria-label="Previous creatures"
+              >
+                <svg viewBox="0 0 24 44" aria-hidden="true">
+                  <path d="M22 2 2 22l20 20" />
+                </svg>
+              </Arrow>
+              <SlideCount aria-live="polite" aria-atomic="true">{firstCreature + 1} / {creatures.length}</SlideCount>
+              <Arrow
+                type="button"
+                onClick={() => move(1)}
+                aria-label="Next creatures"
+              >
+                <svg viewBox="0 0 24 44" aria-hidden="true">
+                  <path d="m2 2 20 20L2 42" />
+                </svg>
+              </Arrow>
+            </CarouselControls>
+          </Gallery>
+        ) : (
+          <Showcase aria-label="Featured woodland creatures">
+            {featured.map(creature => (
+              <li key={creature.id}>
+                <Card>
                   <ImageButton
                     type="button"
-                    data-creature-id={creature.id}
                     aria-label={`View ${creature.name} photograph`}
                     aria-haspopup="dialog"
-                    tabIndex={
-                      index >= slide.index && index < slide.index + visibleCount
-                        ? 0
-                        : -1
-                    }
-                    onClick={(event) => {
-                      opener.current = event.currentTarget;
-                      setSelected(creature);
-                    }}
+                    onClick={event => openCreature(creature, event.currentTarget)}
                   >
-                    <Image
+                    <ShowcaseImage
                       src={creature.image}
                       alt={creature.alt}
-                      $position={creature.position}
-                      $fit={creature.fit ?? "cover"}
+                      $position={creature.showcaseCrop?.position ?? creature.position}
+                      $fit={creature.showcaseCrop ? "cover" : creature.fit ?? "cover"}
+                      $ratio={creature.showcaseCrop?.ratio}
                       loading="lazy"
                       draggable={false}
                     />
                   </ImageButton>
                   <Name>{creature.name}</Name>
                 </Card>
-              ))}
-            </Track>
-          </Viewport>
-          <Arrow
+              </li>
+            ))}
+          </Showcase>
+        )}
+        <GalleryActions $below>
+          <CollectionToggle
+            ref={collectionToggle}
             type="button"
-            $side="right"
-            onClick={() => manualMove(1)}
-            aria-label="Next creatures"
+            aria-expanded={showCollection}
+            aria-controls="woodland-collection"
+            onClick={() => setShowCollection(open => !open)}
           >
-            <svg viewBox="0 0 24 44" aria-hidden="true">
-              <path d="m2 2 20 20L2 42" />
+            {showCollection ? "Hide full collection" : `View all ${creatures.length} creatures`}
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              {showCollection ? (
+                <path d="M4 10l4-4 4 4" />
+              ) : (
+                <path d="M2.5 2.5h3v3h-3zM10.5 2.5h3v3h-3zM2.5 10.5h3v3h-3zM10.5 10.5h3v3h-3z" />
+              )}
             </svg>
-          </Arrow>
-        </Gallery>
-        <Controls>
-          <Invitation>
-            Looking for a woodland companion? Step into my shop and meet the
-            creatures waiting for a home.
-          </Invitation>
-          <ShopButton as={ShopLink}>Visit the shop</ShopButton>
-        </Controls>
+          </CollectionToggle>
+        </GalleryActions>
+        <CollectionGrid id="woodland-collection" aria-label="Full woodland creature collection" hidden={!showCollection}>
+          {showCollection && creatures.map((creature) => (
+            <li key={creature.id}>
+              <figure>
+                <ImageButton
+                  type="button"
+                  aria-label={`View ${creature.name} photograph`}
+                  aria-haspopup="dialog"
+                  onClick={(event) => openCreature(creature, event.currentTarget)}
+                >
+                  <CollectionImage
+                    src={creature.image}
+                    alt={creature.alt}
+                    $position={creature.position}
+                    $mobilePosition={creature.portraitPosition}
+                    $fit={creature.fit ?? "cover"}
+                    loading="lazy"
+                    draggable={false}
+                  />
+                </ImageButton>
+                <Name>{creature.name}</Name>
+              </figure>
+            </li>
+          ))}
+        </CollectionGrid>
       </Container>
       {selected && (
         <ImageViewer
           creature={selected}
           onClose={() => {
             setSelected(null);
-            const visibleOpener =
-              galleryRef.current?.querySelector<HTMLButtonElement>(
-                `button[data-creature-id="${selected.id}"][tabindex="0"]`,
-              );
-            (visibleOpener ?? opener.current)?.focus({ preventScroll: true });
+            const button = opener.current;
+            if (button?.isConnected && button.tabIndex >= 0 && button.getClientRects().length) {
+              button.focus({ preventScroll: true });
+            } else {
+              collectionToggle.current?.focus({ preventScroll: true });
+            }
           }}
         />
       )}

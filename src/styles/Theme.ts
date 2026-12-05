@@ -1,13 +1,11 @@
 export const Theme = {
   colors: {
-    forest: "#00382b",
-    night: "#061c2b",
+    galleryGlow: "#203832",
+    gallery: "#172f2b",
+    galleryDeep: "#112622",
+    photoMat: "#101f1c",
+    photoEdge: "#d9d2b74d",
     cream: "#f0edde",
     sage: "#b4c9ad",
-    border: "#d9d2b7",
-  },
-  media: {
-    tablet: "screen and (max-width: 900px)",
-    mobile: "screen and (max-width: 600px)",
   },
 };

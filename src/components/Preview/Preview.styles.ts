@@ -13,13 +13,17 @@ export const PreviewSection = styled.section`
   isolation: isolate;
   width: 100%;
   min-height: 100vh;
-  min-height: 100svh;
+  @supports (min-height: 100svh) {
+    min-height: 100svh;
+    @media (max-width: 600px) {
+      min-height: max(620px, 100svh);
+    }
+  }
   display: grid;
   place-items: center;
   text-align: center;
   background: #031c29 url(${background}) center bottom / cover no-repeat;
   @media (max-width: 600px) {
-    min-height: max(620px, 100svh);
     background-position: 51% bottom;
   }
 `;
@@ -104,6 +108,10 @@ export const Introduction = styled.p`
   font-size: clamp(19px, 1.65vw, 23px);
   line-height: 1.45;
   text-wrap: pretty;
+  @media (max-width: 600px) {
+    max-width: 330px;
+    span { display: none; }
+  }
   text-shadow: 0 1px 2px #00131e, 0 0 6px #031c29, 0 0 14px #031c29;
 `;
 export const HeroButton = styled(LinkButton)`
@@ -130,6 +138,7 @@ export const ScrollHint = styled.a`
   bottom: max(24px, env(safe-area-inset-bottom));
   transform: translateX(-50%);
   margin: 0;
+  @media (max-width: 600px) { display: none; }
   @media (min-width: 801px) { bottom: clamp(28px, 4svh, 44px); }
   color: #e3e2cc;
   opacity: .8;

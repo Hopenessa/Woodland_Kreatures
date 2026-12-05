@@ -1,6 +1,4 @@
 import { useLayoutEffect } from "react";
-import { ThemeProvider } from "styled-components";
-import { Theme } from "./styles/Theme";
 import { GlobalStyle } from "./styles/GlobalStyles";
 import Header from "./components/Header/Header";
 import Preview from "./components/Preview/Preview";
@@ -61,7 +59,7 @@ export default function App() {
   }, []);
 
   return (
-    <ThemeProvider theme={Theme}>
+    <>
       <GlobalStyle />
       <a className="skip-link" href="#main">
         Skip to content
@@ -75,6 +73,6 @@ export default function App() {
       </main>
       <Footer />
       <GoTopButton />
-    </ThemeProvider>
+    </>
   );
 }

@@ -3,7 +3,7 @@ import { Theme } from "../../styles/Theme";
 
 export const ContactSection = styled.section`
   padding: 56px 22px 52px;
-  background: radial-gradient(ellipse at 50% 0%, #10463866, transparent 70%), #00382b;
+  background: ${Theme.colors.gallery};
 `;
 export const ContactInner = styled.div`
   max-width: 800px;
@@ -34,7 +34,7 @@ export const ContactOptions = styled.div`
   gap: 16px;
   margin-inline: auto;
 `;
-export const ContactOption = styled.a`
+const ContactOption = styled.a`
   min-height: 48px;
   min-width: 158px;
   padding: 10px 22px;
@@ -52,6 +52,37 @@ export const ContactOption = styled.a`
     padding-inline: 16px;
     gap: 8px;
   }
+`;
+export const PrimaryContact = styled(ContactOption)`
+  background: #f0edde;
+  border-color: #f0edde;
+  color: #00382b;
+  max-width: 100%;
+  svg { color: currentColor; }
+  &[href]:hover, &[href]:focus-visible {
+    background: ${Theme.colors.sage};
+    border-color: ${Theme.colors.sage};
+  }
+`;
+export const SecondaryContact = styled(ContactOption)`
+  min-width: 0;
+  padding-inline: 8px;
+  border-color: transparent;
+  background: transparent;
+  color: #d3dac9;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  &:is(:hover, :focus-visible) {
+    color: ${Theme.colors.cream};
+  }
+  &[href]:hover { background: transparent; border-color: transparent; }
+`;
+export const ContactHint = styled.p`
+  max-width: 480px;
+  margin: 16px auto 0;
+  color: #d3dac9;
+  font-size: clamp(18px, 1.6vw, 21px);
+  line-height: 1.35;
 `;
 export const OptionTitle = styled.span`
   font-size: 23px;

@@ -49,7 +49,7 @@ export const CloseButton = styled.button`
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid #ded5be88;
+  border: 1px solid #ded5be50;
   border-radius: 50%;
   background: #032b25;
   color: #f0edde;
@@ -87,7 +87,7 @@ export const PhotoArrow = styled.button<{ $side: "left" | "right" }>`
   height: 52px;
   display: grid;
   place-items: center;
-  border: 1px solid #ded5be66;
+  border: 1px solid #ded5be44;
   border-radius: 4px;
   background: #032b25cc;
   color: #f0edde;

@@ -31,7 +31,6 @@ export const GoTopLink = styled.a`
     color: ${Theme.colors.sage};
   }
   @media (max-width: 600px) {
-    right: 16px;
-    bottom: max(16px, env(safe-area-inset-bottom));
+    display: none;
   }
 `;
