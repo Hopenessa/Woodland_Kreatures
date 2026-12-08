@@ -11,15 +11,10 @@ export const ContactInner = styled.div`
   text-align: center;
   & > div:first-child { margin-inline: auto; }
 `;
-export const Eyebrow = styled.p`
-  color: ${Theme.colors.sage};
-  font-size: 16px;
-  letter-spacing: .12em;
-  margin: 22px 0 12px;
-`;
 export const Title = styled.h2`
   font-size: clamp(34px, 4vw, 52px);
   line-height: 1.12;
+  margin-top: 22px;
 `;
 export const Description = styled.p`
   max-width: 610px;
@@ -76,13 +71,6 @@ export const SecondaryContact = styled(ContactOption)`
     color: ${Theme.colors.cream};
   }
   &[href]:hover { background: transparent; border-color: transparent; }
-`;
-export const ContactHint = styled.p`
-  max-width: 480px;
-  margin: 16px auto 0;
-  color: #d3dac9;
-  font-size: clamp(18px, 1.6vw, 21px);
-  line-height: 1.35;
 `;
 export const OptionTitle = styled.span`
   font-size: 23px;

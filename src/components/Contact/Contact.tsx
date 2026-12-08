@@ -1,8 +1,8 @@
 import { siteLinks } from "../../config/links";
 import WoodlandDivider from "../Shared/WoodlandDivider/WoodlandDivider";
 import {
-  ContactSection, ContactInner, Eyebrow, Title, Description,
-  ContactOptions, SecondaryContact, OptionTitle, PrimaryContact, ContactHint,
+  ContactSection, ContactInner, Title, Description,
+  ContactOptions, SecondaryContact, OptionTitle, PrimaryContact,
 } from "./Contact.styles";
 
 export default function Contact() {
@@ -10,11 +10,10 @@ export default function Contact() {
     <ContactSection id="contact" aria-labelledby="contact-title" tabIndex={-1}>
       <ContactInner>
         <WoodlandDivider />
-        <Eyebrow>Custom creations & little conversations</Eyebrow>
         <Title id="contact-title">A little magic, made for you</Title>
         <Description>
-          Have a creature in mind? I create custom art dolls and woodland
-          companions. Get in touch to share your ideas — I’d love to hear them.
+          Tell me what kind of creature you’re imagining. If one in the
+          gallery inspired you, you can send me the photo.
         </Description>
         <ContactOptions aria-label="Contact Sandy">
           <PrimaryContact
@@ -39,10 +38,6 @@ export default function Contact() {
             <OptionTitle>Instagram</OptionTitle>
           </SecondaryContact>
         </ContactOptions>
-        <ContactHint>
-          In your email, share your idea, any piece that inspired it, and your
-          preferred date if you have one.
-        </ContactHint>
       </ContactInner>
     </ContactSection>
   );

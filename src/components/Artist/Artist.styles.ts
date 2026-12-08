@@ -50,14 +50,6 @@ export const Title = styled.h2`
 export const Text = styled.p`
   font-size: clamp(19px, 1.85vw, 26px);
   line-height: 1.35;
-  & + & {
-    margin-top: 12px;
-  }
-  @media (max-width: 900px) {
-    .desktop-break {
-      display: none;
-    }
-  }
 `;
 
 export const ArtistRole = styled.p`

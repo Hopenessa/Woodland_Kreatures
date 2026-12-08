@@ -70,11 +70,21 @@ export const Photo = styled.img`
   min-height: 0;
   border: 1px solid #ded5be99;
 `;
-export const Caption = styled.p`
+export const Caption = styled.p<{ $srOnly: boolean }>`
   flex-shrink: 0;
   text-align: center;
   font-size: 25px;
   line-height: 1.2;
+  ${({ $srOnly }) => $srOnly && `
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  `}
 `;
 
 export const PhotoArrow = styled.button<{ $side: "left" | "right" }>`

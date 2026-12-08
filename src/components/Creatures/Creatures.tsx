@@ -30,6 +30,8 @@ import {
 } from "./Creatures.styles";
 
 const CLONES = 1;
+const photoLabel = (creature: Creature) =>
+  creature.name ? `View ${creature.name} photograph` : `View photograph: ${creature.alt}`;
 const featured = ["aristotle-and-skye", "cameo", "flannery"].map(
   id => creatures.find(creature => creature.id === id)!,
 );
@@ -99,15 +101,12 @@ export default function Creatures() {
         <SectionDivider><WoodlandDivider /></SectionDivider>
         <Title>The Creatures</Title>
         <Introduction>
-          Meet a collection of {creatures.length} handcrafted woodland creatures,
-          each with a little soul and a story of its own.
+          A field album of {creatures.length} handcrafted woodland creatures.
+          Look closely for tiny keys, stitched hats and translucent wings.
         </Introduction>
         <GalleryActions>
           <ShopButton as={ShopLink}>
             Shop available pieces on Etsy
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M5 11l6-6M5 5h6v6" />
-            </svg>
           </ShopButton>
         </GalleryActions>
         {mobile ? (
@@ -141,13 +140,13 @@ export default function Creatures() {
                   >
                     <ImageButton
                       type="button"
-                      aria-label={`View ${creature.name} photograph`}
+                      aria-label={photoLabel(creature)}
                       aria-haspopup="dialog"
                       tabIndex={index === slide.index ? 0 : -1}
                       onClick={(event) => openCreature(creature, event.currentTarget)}
                     >
                       <Image
-                        src={creature.image}
+                        src={creature.thumbnail ?? creature.image}
                         alt={creature.alt}
                         $position={creature.position}
                         $mobilePosition={creature.portraitPosition}
@@ -156,7 +155,7 @@ export default function Creatures() {
                         draggable={false}
                       />
                     </ImageButton>
-                    <Name>{creature.name}</Name>
+                    {creature.name && <Name>{creature.name}</Name>}
                   </Card>
                 ))}
               </Track>
@@ -190,12 +189,12 @@ export default function Creatures() {
                 <Card>
                   <ImageButton
                     type="button"
-                    aria-label={`View ${creature.name} photograph`}
+                    aria-label={photoLabel(creature)}
                     aria-haspopup="dialog"
                     onClick={event => openCreature(creature, event.currentTarget)}
                   >
                     <ShowcaseImage
-                      src={creature.image}
+                      src={creature.thumbnail ?? creature.image}
                       alt={creature.alt}
                       $position={creature.showcaseCrop?.position ?? creature.position}
                       $fit={creature.showcaseCrop ? "cover" : creature.fit ?? "cover"}
@@ -204,7 +203,7 @@ export default function Creatures() {
                       draggable={false}
                     />
                   </ImageButton>
-                  <Name>{creature.name}</Name>
+                  {creature.name && <Name>{creature.name}</Name>}
                 </Card>
               </li>
             ))}
@@ -234,12 +233,12 @@ export default function Creatures() {
               <figure>
                 <ImageButton
                   type="button"
-                  aria-label={`View ${creature.name} photograph`}
+                  aria-label={photoLabel(creature)}
                   aria-haspopup="dialog"
                   onClick={(event) => openCreature(creature, event.currentTarget)}
                 >
                   <CollectionImage
-                    src={creature.image}
+                    src={creature.thumbnail ?? creature.image}
                     alt={creature.alt}
                     $position={creature.position}
                     $mobilePosition={creature.portraitPosition}
@@ -248,7 +247,7 @@ export default function Creatures() {
                     draggable={false}
                   />
                 </ImageButton>
-                <Name>{creature.name}</Name>
+                {creature.name && <Name>{creature.name}</Name>}
               </figure>
             </li>
           ))}

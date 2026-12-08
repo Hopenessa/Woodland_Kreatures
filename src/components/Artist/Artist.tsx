@@ -27,11 +27,6 @@ export default function Artist() {
             forgotten forests, wild things and the magic that lives in the quiet
             places.
           </Text>
-          <Text>
-            Each piece is a celebration of nature, imagination
-            <br className="desktop-break" /> and the creatures that still
-            believe.
-          </Text>
         </ArtistCopy>
       </ArtistContainer>
     </ArtistSection>

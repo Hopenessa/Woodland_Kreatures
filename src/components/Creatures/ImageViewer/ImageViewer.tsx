@@ -70,7 +70,7 @@ export default function ImageViewer({ creature, onClose }: Props) {
       <PhotoArrow type="button" $side="right" aria-label="Next photograph" onClick={() => navigate(1)}>
         <svg width="18" height="28" viewBox="0 0 20 30" fill="none" aria-hidden="true"><path d="m4 3 12 12-12 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </PhotoArrow>
-      <Caption id="creature-photo-title" aria-live="polite" aria-atomic="true">{current.name}</Caption>
+      <Caption $srOnly={!current.name} id="creature-photo-title" aria-live="polite" aria-atomic="true">{current.name ?? current.alt}</Caption>
     </Viewer>
   );
 }
