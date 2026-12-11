@@ -1,7 +1,9 @@
 import wispa from "../../assets/images/creatures/Wispa.webp";
 import avalon from "../../assets/images/creatures/Avalon.webp";
+import avalonCard from "../../assets/images/creatures/Avalon-card.webp";
 import brenn from "../../assets/images/creatures/Brenn.webp";
 import cameo from "../../assets/images/creatures/Cameo.webp";
+import cameoCard from "../../assets/images/creatures/Cameo-card.webp";
 import gelsey from "../../assets/images/creatures/Gelsey.webp";
 import kaida from "../../assets/images/creatures/Kaida.webp";
 
@@ -78,6 +80,7 @@ export const creatures: Creature[] = [
     fieldNote: "A golden key, a green coat and wings you can see through.",
     name: "Cameo",
     image: cameo,
+    thumbnail: cameoCard,
     position: "50% 30%",
     portraitPosition: "50% 32%",
     alt: "Cameo, a handmade fairy in a green pointed hat and coat, with translucent wings and a golden key",
@@ -87,6 +90,7 @@ export const creatures: Creature[] = [
     fieldNote: "Pale curls beneath a blue cap, with a tiny silver lantern.",
     name: "Avalon",
     image: avalon,
+    thumbnail: avalonCard,
     position: "50% 32%",
     portraitPosition: "50% 42%",
     alt: "Avalon, a handmade woodland creature with pale curls, a blue pointed hat and a tiny silver lantern",
